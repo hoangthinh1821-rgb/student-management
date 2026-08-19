@@ -1,0 +1,19 @@
+name: Clinic CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Check PHP version
+        run: php --version
+
+      - name: Check PHP syntax
+        run: php -l web/index.php
